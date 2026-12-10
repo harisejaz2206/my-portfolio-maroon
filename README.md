@@ -1,12 +1,23 @@
 # Haris Ejaz | Portfolio
 
-An editorial, motion-led portfolio for software engineer Haris Ejaz.
+The engineering portfolio of Haris Ejaz, full-stack product engineer, at harisejaz.com.
+
+## Art direction: Load-bearing
+
+The site is drawn as an engineering drawing set. Warm drafting paper, ink, and one signal red taken from the Haris mark. Every section opens with a sheet title strip; hatched section cuts, dimension lines and title blocks carry the identity. Condensed Archivo states the fact, expanded light Archivo adds the afterthought, and IBM Plex Mono annotates.
+
+The interactive pieces explain real engineering rather than decorate:
+
+- **Section A–A** (`SectionDrawing`): Al Thakeel cut through every layer, from interface to foundation.
+- **Booking constraint** (`BookingDemo`): try to double-book; PostgreSQL refuses.
+- **One message, two paths** (`DeliveryDemo`): trace the transactional outbox, then drop the realtime hint and watch REST still deliver.
+- **Release pipeline** and **readiness chart**: the deploy sequence and the Kubernetes probe measurement.
 
 ## Stack
 
 - React 18 + TypeScript + Vite
-- Framer Motion
-- Hand-authored responsive CSS
+- Hand-authored responsive CSS, no animation library
+- Motion respects `prefers-reduced-motion`; every demo works by keyboard and announces its state
 
 ## Commands
 
@@ -17,14 +28,6 @@ npm run lint
 npm run build
 ```
 
-The experience is built as a single narrative homepage focused on Arcflow and Al Thakeel. Motion respects `prefers-reduced-motion`, and the primary layouts are designed independently for desktop, tablet, and mobile.
-
 ## Content convention
 
-User-facing portfolio copy does not use em dashes. Rewrite with punctuation or sentence structure instead.
-
-## Credential activation
-
-The AWS Certified Solutions Architect – Associate treatment is prepared but intentionally hidden. After an official passing result, set `credentialFlags.awsSolutionsArchitectAssociate` to `true` in `src/App.tsx`.
-
-The résumé link is also prepared but intentionally hidden until a public PDF is supplied. Add the file at `public/haris-ejaz-resume.pdf`, then set `resume.href` to `/haris-ejaz-resume.pdf` in `src/App.tsx`.
+All copy lives in `src/content.ts`. Every claim comes from the published résumé (`public/haris-ejaz-resume.pdf`) or earlier site copy; add nothing that is not in one of them. User-facing copy does not use em dashes.

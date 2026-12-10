@@ -1,6 +1,7 @@
-import { MediaReveal } from './MotionPrimitives';
+import { useState } from 'react';
+import { ImageDialog } from './ImageDialog';
 
-const diagramAlt =
+export const diagramAlt =
   'System design diagram titled "How one message reaches every participant," subtitled "One write, two delivery paths. REST stays the source of truth." ' +
   'The client (web and mobile) sends a request over HTTPS REST with a Clerk JWT to EC2/Nginx for TLS termination, which forwards it to the NestJS API. ' +
   'The API verifies, authorizes and applies rules, then commits the message and an outbox row to PostgreSQL 17 in one transaction, inside a highlighted "truth plane" that is authoritative. ' +
@@ -13,11 +14,15 @@ const diagramAlt =
   'Takeaway: delivery is at-least-once; REST is authoritative, and realtime is a hint, not a dependency.';
 
 export function ArchitectureDiagram() {
+  const [open, setOpen] = useState(false);
   return (
-    <MediaReveal className="thakeel-diagram-wrap">
-      <figure className="thakeel-diagram">
-        <img src="/images/al-thakeel-architecture.png" alt={diagramAlt} loading="lazy" decoding="async" />
-      </figure>
-    </MediaReveal>
+    <figure className="arch-figure">
+      <button type="button" className="arch-thumb" onClick={() => setOpen(true)} aria-label="Open the full Al Thakeel architecture drawing">
+        <img src="/images/al-thakeel-architecture.png" alt="" loading="lazy" decoding="async" width={3200} height={3176} />
+        <span>OPEN THE FULL DRAWING ↗</span>
+      </button>
+      <figcaption>The whole message path, drawn: one write, two delivery paths, REST as the source of truth.</figcaption>
+      <ImageDialog open={open} onClose={() => setOpen(false)} src="/images/al-thakeel-architecture.png" alt={diagramAlt} label="Al Thakeel architecture drawing" />
+    </figure>
   );
 }
