@@ -8,17 +8,17 @@ export function create(): World {
   const scene = new Scene();
   const car = new Racer(); bake(car.root); scene.add(car.root);
   const track = group();
-  for (let i = 0; i < 26; i += 1) for (const z of [-2.5, 2.5]) track.add(box(1, 0.09, 0.44, mat(i % 2 ? C.cream : C.red, 'paint'), -13 + i, 0.03, z, 0.03));
+  for (let i = 0; i < 26; i += 1) for (const z of [-2.5]) track.add(box(1, 0.09, 0.44, mat(i % 2 ? C.cream : C.red, 'paint'), -13 + i, 0.03, z, 0.03));
   const kerb = group(bake(track)); scene.add(at(kerb, 0, 0, 0));
 
   const random = seeded(4); const COUNT = 80;
   const streaks = new InstancedMesh(new BoxGeometry(1, 0.018, 0.018), new MeshBasicMaterial({ color: '#ffd9b0', transparent: true, opacity: 0 }), COUNT); streaks.frustumCulled = false; scene.add(streaks);
-  const lines = Array.from({ length: COUNT }, () => ({ x: random() * 30 - 15, y: 0.08 + random() * 2.6, z: (random() < 0.5 ? -1 : 1) * (1.15 + random() * 2.6), k: 0.6 + random() * 0.8 }));
+  const lines = Array.from({ length: COUNT }, () => ({ x: random() * 30 - 15, y: 0.08 + random() * 2.6, z: -(1.15 + random() * 3.4), k: 0.6 + random() * 0.8 }));
   const m = new Matrix4(); const q = new Quaternion();
   const tail = new PointLight('#ff2a1a', 0, 7, 2); tail.position.set(-3, 0.6, 0); scene.add(tail);
 
   let yaw = -0.62; let spin = 0; let speed = 0; let want = 0; let left = 0; const dive = new Spring(0, 0, 130, 9); let touched = 0; let flat = 0;
-  const view = { target: new Vector3(0, 0.55, 0), width: 7.2, height: 2.7, yaw: 0, pitch: 0.2, fov: 24, shadow: 5.4, sway: 0.5 };
+  const view = { target: new Vector3(0, 0.55, 0), width: 7.2, slim: 6.5, height: 2.7, yaw: 0, pitch: 0.2, fov: 24, shadow: 5.4, sway: 0.5 };
   return {
     scene, mood: 'studio', view,
     hot: (p) => !p.touch && Math.abs(p.ndc.y) < 0.9,

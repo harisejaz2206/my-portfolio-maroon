@@ -28,7 +28,7 @@ export function createSite(night = false): World {
   const crane = new Crane(13.3, 17.5);
   crane.root.position.copy(MAST);
   world.add(crane.root);
-  const dot = part(ball(DOT.r, night ? mat('#ff5a36', 'light') : mat(C.red, 'paint'), 0, 0, 0, 48));
+  const dot = part(ball(DOT.r, night ? new MeshPhysicalMaterial({ color: '#7a1204', emissive: '#ff2a08', emissiveIntensity: 0.8, roughness: 0.6 }) : mat(C.red, 'paint'), 0, 0, 0, 48));
   world.add(dot);
   const toDot = REST.clone().sub(MAST);
   const slewAt = Math.atan2(-toDot.z, toDot.x);
@@ -92,24 +92,24 @@ export function createSite(night = false): World {
     hire('watch', 11.6, 0, 5.2, -2.6, '#3cb371');
     hire('cheer', 3.4, 4.04, -2.1, 0.5, C.white);
     hire('hammer', 8.4, 0, 4.6, 2.2, C.sky);
-    hire('watch', -9.4, 0, 5.4, 2.6, '#3cb371');
+    hire('watch', -9.2, 0, 3.6, 2.6, '#3cb371');
   } else {
     hire('watch', -4.6, 1.02, 4.2, 0.4, C.sky); sit(jobs[0].who); jobs[0].who.root.position.y -= 0.3;
     hire('watch', -3.7, 1.02, 4.3, 0.1, '#3cb371'); sit(jobs[1].who); jobs[1].who.root.position.y -= 0.3;
   }
 
-  const clouds = (night ? [[-25, 13.5, -26, 2.3], [21, 16, -30, 2.8]] : [[-22, 11.6, -20, 2.5], [-6, 11.8, -30, 1.7], [24, 9.4, -22, 2.6], [36, 13.5, -30, 2.3], [-38, 14.5, -30, 2.4]]).map(([x, y, z, s], i) => {
+  const clouds = (night ? [[-23, 10.5, -26, 2.2], [27, 9.6, -30, 2.6]] : [[-22, 11.6, -20, 2.5], [-6, 11.8, -30, 1.7], [24, 9.4, -22, 2.6], [36, 13.5, -30, 2.3], [-38, 14.5, -30, 2.4]]).map(([x, y, z, s], i) => {
     const made = cloud(s, i + 2, night ? '#5b6fae' : C.white); made.position.set(x, y, z); scene.add(made); return { made, x };
   });
 
   let glow: PointLight | null = null;
   if (night) {
-    glow = new PointLight('#ff6a3a', 190, 30, 1.7);
+    glow = new PointLight('#ff5a30', 90, 14, 1.8);
     world.add(glow);
-    const warm = (x: number, y: number, z: number, power: number) => { const l = new PointLight('#ffc878', power, 26, 1.8); l.position.set(x, y, z); world.add(l); };
+    const warm = (x: number, y: number, z: number, power: number) => { const l = new PointLight('#ffd9a0', power * 0.8, 26, 1.8); l.position.set(x, y, z); world.add(l); };
     warm(-10, 2.6, 6.5, 120); warm(1.5, 2.6, 6.5, 120); warm(10.5, 3, 5.5, 70);
     world.add(at(lamp(3.2, true), -14.6, 0, 5.8), at(lamp(3.2, true), 5.4, 0, 6.4, Math.PI));
-    const moon = ball(2.5, mat('#ffeec2', 'light'), -22, 17.5, -34, 40); moon.castShadow = false; scene.add(moon);
+    const moon = ball(2.5, mat('#ffeec2', 'light'), -17, 14.6, -34, 40); moon.castShadow = false; scene.add(moon);
   }
 
   bake(world);
@@ -238,7 +238,7 @@ export function createSite(night = false): World {
       }
       dot.position.copy(pos);
       crane.hang(new Vector3().copy(pos).sub(MAST).add(new Vector3(0, DOT.r + 0.1, 0)));
-      if (glow) glow.position.copy(pos).setZ(pos.z + 1.6);
+      if (glow) glow.position.copy(pos);
       if (!landed && lower >= 1 && pos.distanceTo(REST) < 0.25) { landed = t; if (!played) { blocks[3].squash.v -= 1.2; } }
 
       // Machines

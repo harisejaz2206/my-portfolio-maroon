@@ -113,7 +113,7 @@ function Thakeel() {
         </div>
       </div>
       <Stage load={loadDig} handle={stage} className="dig-stage" poster="/images/scenes/dig.webp" label="A white excavator scoops sand from a heap and tips it into a red truck. You can drag its bucket.">
-        <p className="dig-tip"><span className="for-mouse">Take the bucket and dig.</span><span className="for-touch">Hold the bucket and dig.</span> Three loads fill the truck.</p>
+        <div className="dig-tip"><p><span className="for-mouse">Take the bucket and dig.</span><span className="for-touch">Hold the bucket and dig.</span> Three loads fill the truck.</p><button type="button" onClick={() => stage.current?.act('dig')}>Dig for me</button></div>
       </Stage>
       <div className="wrap">
         <p className="big-claim">I’m the only engineer on it. From the first commit to live in <mark>four months</mark>, now with <mark>500+ users</mark>, held up by <mark>365 automated tests</mark> and close to <mark>250 production pipeline runs</mark>.</p>
@@ -154,7 +154,7 @@ function Arcflow() {
       </div>
       <Books />
       <div className="arcflow-site wrap">
-        <External href={arcflow.href} className="shot" onClick={() => track('project_visit', { project: 'Arcflow', placement: 'screenshot' })}><img src="/images/arcflow-home.webp" alt="The arcflow home page" width={1600} height={1000} loading="lazy" decoding="async" /></External>
+        <External href={arcflow.href} className="shot" onClick={() => track('project_visit', { project: 'Arcflow', placement: 'screenshot' })}><img src="/images/arcflow-home.webp" alt="The arcflow home page: a crowd in Times Square, ten seconds before New Year" width={1800} height={1030} loading="lazy" decoding="async" /></External>
         <div>
           {arcflow.built.map(([title, copy]) => <p key={title}><strong>{title}.</strong> {copy}</p>)}
         </div>

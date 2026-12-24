@@ -1,4 +1,6 @@
 /* The page runs through one day: morning blue, noon yellow, a red afternoon, sunset, dusk and night. */
+@font-face { font-family: 'Paytone One'; src: url('/fonts/paytone-one.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 :root {
   --sky: #2264d9; --butter: #ffe39a; --cream: #fff4dc; --red: #ff4a26; --ink: #15161c; --yellow: #ffc02e; --coral: #ff9d74; --night: #0d1638;
   --display: 'Paytone One', 'Arial Rounded MT Bold', sans-serif;
@@ -51,7 +53,9 @@ button { font: inherit; color: inherit; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; transition: opacity .5s; -webkit-user-select: none; user-select: none; }
 .stage.is-ready canvas { opacity: 1; }
 .stage.is-flat canvas { display: none; }
-.stage-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.stage-poster { position: absolute; inset: 0; margin-inline: auto; width: auto; max-width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; -webkit-mask-image: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); mask-image: linear-gradient(90deg, #0000, #000 9%, #000 91%, #0000); }
+
+.hero .stage-poster { inset: 76px 0 auto; height: calc(100% - 340px); }
 
 .hero { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(100svh, 660px); padding-bottom: clamp(64px, 8vh, 96px); color: var(--cream); background: linear-gradient(#1f5fd4, #4d8ef5 58%, #2467dc 74%, #1d58c4); overflow: clip; }
 .hero .site-stage { position: absolute; inset: 0; }
@@ -77,10 +81,12 @@ button { font: inherit; color: inherit; }
 .thakeel-top .link, .arcflow-top .link { margin-top: 18px; }
 .thakeel h2 span { display: block; font-family: 'Geeza Pro', 'Tahoma', sans-serif; font-weight: 700; font-size: .62em; line-height: 1.5; text-align: left; }
 .dig-stage { height: clamp(420px, 47vw, 720px); margin-top: 12px; }
-.dig-tip { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: max-content; max-width: calc(100% - 40px); padding: 10px 20px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 1rem; text-align: center; pointer-events: none; }
+.dig-tip { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; width: max-content; max-width: calc(100% - 40px); display: flex; align-items: center; gap: 18px; padding: 7px 8px 7px 24px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 1rem; pointer-events: none; }
+.dig-tip button { flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--butter); color: var(--ink); font-weight: 600; cursor: pointer; pointer-events: auto; }
+.dig-tip button:hover { background: #fff; }
 .for-touch { display: none; }
 .big-claim { max-width: 21em; margin-block: clamp(72px, 9vw, 128px); font: 400 clamp(1.9rem, 4.3vw, 4rem)/1.14 var(--display); letter-spacing: -.015em; }
-.big-claim mark { background: none; color: inherit; background-image: linear-gradient(#fff4dc, #fff4dc); background-repeat: no-repeat; background-size: 100% 78%; background-position: 0 58%; border-radius: .18em; padding: 0 .12em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.big-claim mark { background: none; color: inherit; background-image: linear-gradient(#fff4dc, #fff4dc); background-repeat: no-repeat; background-size: 100% 40%; background-position: 0 84%; padding: 0 .12em; margin: 0 -.06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .puzzle { margin-top: clamp(72px, 9vw, 128px); }
 .puzzle h3, .more h3 { max-width: 15em; font-size: clamp(1.9rem, 3.8vw, 3.4rem); margin-bottom: 32px; }
 
@@ -162,7 +168,7 @@ details > div { display: grid; gap: 12px; max-width: 44em; padding-bottom: 30px;
 .aside { grid-column: 1 / -1; opacity: .78; font-size: 1rem; }
 
 .about { background: linear-gradient(#3767ac, #3a6dbb 24%, #3b72c2 60%, #2c5da9); color: #fff; padding-bottom: clamp(120px, 13vw, 200px); overflow: clip; }
-.about-main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: end; }
+.about-main { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
 .about-copy { display: grid; gap: 20px; position: relative; z-index: 1; align-self: center; }
 .about h2 { font-size: clamp(2.5rem, 5vw, 5rem); margin-bottom: 8px; }
 .about-copy > p { max-width: 31em; font-size: 1.2rem; }
@@ -177,9 +183,9 @@ details > div { display: grid; gap: 12px; max-width: 44em; padding-bottom: 30px;
 
 .contact { background: linear-gradient(#0b1230, #16245c 46%, #101b48 62%, #0c1434); color: var(--cream); padding-block: 0 48px; overflow: clip; }
 .contact .site-stage { height: clamp(330px, 56vw, 840px); }
-.contact .site-focus { inset: 7% 5% 5%; }
+.contact .site-focus { inset: 9% 5% 9%; }
 .contact-copy { display: grid; gap: 22px; justify-items: start; margin-top: 8px; }
-.contact h2 { max-width: 9em; }
+.contact h2 { max-width: 12em; }
 .contact-copy > p { max-width: 33em; font-size: 1.25rem; }
 .contact-mail { font: 400 clamp(1.35rem, 4vw, 3.6rem)/1.1 var(--display); color: var(--butter); text-decoration-thickness: .07em; text-underline-offset: .16em; overflow-wrap: anywhere; }
 .contact nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; font-weight: 600; }
@@ -200,11 +206,12 @@ details > div { display: grid; gap: 12px; max-width: 44em; padding-bottom: 30px;
   .thakeel-top, .arcflow-top, .road-intro, .race-top, .about-main, .principles, .records, .arcflow-site { grid-template-columns: 1fr; }
   .hero { padding-bottom: 72px; }
   .hero .site-focus { inset: 74px 2% 46%; }
+  .hero .stage-poster { inset: 74px 0 auto; height: calc(54% - 74px); }
   .hero h1 { font-size: clamp(3rem, 14.4vw, 6.4rem); }
   .hero-row { display: grid; justify-content: start; }
   .ball-tag { font-size: .95rem; padding: 8px 14px; }
   .dig-stage { height: clamp(330px, 74vw, 560px); }
-  .dig-tip { position: static; translate: none; margin: 0 auto; position: absolute; left: 20px; right: 20px; width: auto; border-radius: 20px; }
+  .dig-tip { position: static; translate: none; margin: 0 auto; position: absolute; left: 16px; right: 16px; width: auto; max-width: none; border-radius: 34px; justify-content: space-between; line-height: 1.35; }
   .booking-foot, .courier-foot { display: grid; justify-content: start; }
   .booking-track { height: 156px; font-size: .9rem; }
   .block { padding: 0 2px; }

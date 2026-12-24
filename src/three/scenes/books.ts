@@ -1,9 +1,10 @@
-import { MeshPhysicalMaterial, MeshStandardMaterial, Scene, SRGBColorSpace, TextureLoader, Vector3, type Mesh } from 'three';
-import type { World } from '../engine';
+import { MeshPhysicalMaterial, MeshStandardMaterial, Plane, Scene, SRGBColorSpace, TextureLoader, Vector3, type Mesh } from 'three';
+import type { PointerInfo, World } from '../engine';
 import { C, Spring, bake, box, canvasTexture, clamp, damp, group, mat, part } from '../kit';
 import { person, sit } from '../models/people';
 import { handbooks } from '../../content';
 
+const FACE = new Plane(new Vector3(0, 0, 1), 0); const hit = new Vector3();
 const W = 2.4; const H = 3; const D = 0.42;
 const SPINES = [C.sky, C.ink, '#c8f135', C.ink, C.sky, C.ink, '#c8f135', C.ink, C.sky, C.ink, '#c8f135', C.sky, C.ink];
 
@@ -47,14 +48,14 @@ export function create(): World {
 
   return {
     scene, mood: 'plain',
-    view: { target: new Vector3(0, 1.72, 0), width: 13.6, height: 4.9, yaw: 0, pitch: 0.1, fov: 26, shadow: 11 },
+    view: { target: new Vector3(0, 1.72, 0), width: 13.6, slim: 6.4, height: 4.9, yaw: 0, pitch: 0.1, fov: 26, shadow: 11 },
     hot: (p) => !p.touch && Math.abs(p.ndc.y) < 0.8,
     down(p) { grabbing = Math.abs(p.ndc.y) < 0.85; drag = 0; moved = 0; start = index; return grabbing; },
     move(p, held) {
       if (held) { drag -= p.dx / 130; moved += Math.abs(p.dx); return; }
-      hover = p.ndc.y > -0.75 && p.ndc.y < 0.8 ? nearest(p.ndc.x) : -1;
+      hover = p.ndc.y > -0.75 && p.ndc.y < 0.8 ? nearest(p) : -1;
     },
-    up(p) { grabbing = false; if (moved < 6) { const n = nearest(p.ndc.x); if (n === index) window.dispatchEvent(new CustomEvent('books:open', { detail: index })); else go(n); } else go(start + drag); drag = 0; },
+    up(p) { grabbing = false; if (moved < 6) { const n = nearest(p); if (n === index) window.dispatchEvent(new CustomEvent('books:open', { detail: index })); else go(n); } else go(start + drag); drag = 0; },
     act(name, value) { if (name === 'to' && value !== undefined) go(value); },
     update(dt, time) {
       shown = damp(shown, grabbing ? clamp(start + drag, -0.4, books.length - 0.6) : index, grabbing ? 16 : 5.5, dt);
@@ -75,10 +76,10 @@ export function create(): World {
     },
   };
 
-  function nearest(ndcX: number) {
+  function nearest(p: PointerInfo) {
     let best = index; let least = 99;
-    books.forEach(({ root }, i) => { if (!root.visible) return; const d = Math.abs(root.position.x - ndcX * 6.8 * aspect()); if (d < least) { least = d; best = i; } });
+    if (!p.ray.ray.intersectPlane(FACE, hit)) return best;
+    books.forEach(({ root }, i) => { if (!root.visible) return; const d = Math.abs(root.position.x - hit.x); if (d < least) { least = d; best = i; } });
     return best;
   }
-  function aspect() { const canvas = document.querySelector<HTMLCanvasElement>('[data-books] canvas, canvas'); return canvas ? Math.max(1, (canvas.clientWidth / canvas.clientHeight) * (4.9 / 13.6)) : 1; }
 }

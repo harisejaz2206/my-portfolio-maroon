@@ -25,7 +25,7 @@ export type PointerInfo = { ndc: Vector2; ray: Raycaster; x: number; y: number; 
 export interface World {
   mood: Mood;
   /** What the camera frames: a point, and how much of the world around it must stay in view. */
-  view: { target: Vector3; width: number; height: number; yaw: number; pitch: number; fov?: number; sway?: number; shadow?: number };
+  view: { target: Vector3; width: number; /** The width to frame on a phone, where a close view reads better. */ slim?: number; height: number; yaw: number; pitch: number; fov?: number; sway?: number; shadow?: number };
   scene: Scene;
   update(dt: number, time: number): void;
   /** Return true when this press takes hold of something, so the page does not scroll. */
@@ -244,7 +244,8 @@ export class Stage {
     camera.aspect = focus.w / focus.h;
     camera.fov = view.fov ?? 26;
     const tan = Math.tan((camera.fov * Math.PI) / 360);
-    const distance = Math.max(view.height / 2 / tan, view.width / 2 / (tan * camera.aspect));
+    const across = view.slim && this.canvas.clientWidth < 700 ? view.slim : view.width;
+    const distance = Math.max(view.height / 2 / tan, across / 2 / (tan * camera.aspect));
     const amount = view.sway ?? 1;
     const yaw = view.yaw + this.sway.x * 0.1 * amount;
     const pitch = clamp(view.pitch + this.sway.y * 0.05 * amount, 0.02, 1.4);

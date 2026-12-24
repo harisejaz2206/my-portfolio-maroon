@@ -30,7 +30,7 @@ export function create(): World {
   world.add(truck.root);
 
   world.add(at(palm(4.6, 3), -8.4, 0, -3.6), at(palm(3.7, 8), -9.7, 0, -1.8, 1), at(palm(4.1, 5), 8.6, 0, -3.4, 2));
-  world.add(at(barrier(), 7.4, 0, 2.6, -0.4), at(cone(), 2.6, 0, 3, 0.2), at(cone(), -1.9, 0, 3.4, 0.6), at(cone(), 8.6, 0, 1.4));
+  world.add(at(barrier(), 7.6, 0, -1.7, -0.3), at(cone(), 2.6, 0, 3, 0.2), at(cone(), -1.9, 0, 3.4, 0.6), at(cone(), 8.6, 0, 1.4));
   const haris = person({ haris: true }); haris.root.scale.setScalar(1.3); haris.root.position.set(-1.4, 0, 3.1); haris.root.rotation.y = 0.5; world.add(haris.root);
 
   bake(world);
@@ -58,7 +58,7 @@ export function create(): World {
   return {
     scene,
     mood: 'noon',
-    view: { target: new Vector3(0.1, 2.5, 0), width: 17.6, height: 7.6, yaw: 0.32, pitch: 0.2, fov: 25, shadow: 13 },
+    view: { target: new Vector3(0.1, 2.5, 0), width: 17.6, slim: 15.2, height: 7.6, yaw: 0.32, pitch: 0.2, fov: 25, shadow: 13 },
     hot: (p) => { if (p.touch) return p.ray.ray.distanceToPoint(tooth) < 1.7; if (!p.ray.ray.intersectPlane(SIDE, probe)) return false; return Math.abs(probe.x) < 8.4 && probe.y > -0.6 && probe.y < 6.6; },
     down(p) { if (p.touch && p.ray.ray.distanceToPoint(tooth) > 1.7) return false; if (!p.ray.ray.intersectPlane(SIDE, hand)) return false; held = true; taken = true; idle = 0; return true; },
     move(p, isHeld) { if (isHeld) { p.ray.ray.intersectPlane(SIDE, hand); idle = 0; } },

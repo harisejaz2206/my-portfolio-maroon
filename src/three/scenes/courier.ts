@@ -74,7 +74,7 @@ export function create(): World {
 
   return {
     scene, mood: 'noon',
-    view: { target: new Vector3(0, 2.1, 0), width: 19.6, height: 6.6, yaw: 0, pitch: 0.24, fov: 22, shadow: 13 },
+    view: { target: new Vector3(0, 2.1, 0), width: 19.6, slim: 16.6, height: 6.6, yaw: 0, pitch: 0.24, fov: 22, shadow: 13 },
     act(name, value) {
       if (name === 'send') { t = 0; drop = value === 1; fetched = false; tumble.x = 0; tumble.v = 0; }
       if (name === 'reset') { t = -1; }
