@@ -38,8 +38,10 @@ button { font: inherit; color: inherit; }
 
 .site-header { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; gap: 24px; padding: 20px clamp(20px, 4.5vw, 72px); color: var(--cream); }
 .brand img { width: 44px; height: 44px; }
-.header-nav { display: flex; gap: clamp(18px, 2.4vw, 38px); margin-inline: 12px auto; font-weight: 600; }
+.header-nav { display: flex; align-items: baseline; gap: clamp(18px, 2.4vw, 38px); margin-inline: 12px auto; font-weight: 600; }
 .header-nav a { text-decoration: none; padding: 8px 0; box-shadow: 0 0 0 0 currentColor; }
+/* arcflow's name is always set in its own lettering. Paytone One has one weight, so never bold it. */
+.arcflow-name { font-family: var(--display); font-weight: 400; }
 .header-nav a:hover { box-shadow: 0 2px 0 0 currentColor; }
 .header-mail { min-height: 48px; padding-inline: 22px; }
 .menu-button, .menu-close { display: none; width: 48px; height: 48px; place-items: center; border: 0; border-radius: 50%; background: var(--butter); color: var(--ink); cursor: pointer; }

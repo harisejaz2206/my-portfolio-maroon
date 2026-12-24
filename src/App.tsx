@@ -31,7 +31,7 @@ function Header() {
   return (
     <header className="site-header">
       <a className="brand" href="#top" aria-label="Haris Ejaz, back to top"><img src="/images/haris-mark/svg/mark-white-red.svg" alt="" width={40} height={40} /></a>
-      <nav className="header-nav" aria-label="Primary">{nav.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+      <nav className="header-nav" aria-label="Primary">{nav.map((link) => <a key={link.href} href={link.href} className={link.label === 'arcflow' ? 'arcflow-name' : undefined}>{link.label}</a>)}</nav>
       <a className="button is-butter header-mail" href={`mailto:${contact.email}`} onClick={() => track('contact_click', { placement: 'header' })}>Email me</a>
       <button className="menu-button" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)} aria-label="Open menu"><Menu aria-hidden="true" /></button>
       {open && (
