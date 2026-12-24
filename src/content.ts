@@ -15,59 +15,10 @@ export const contact = {
 };
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'Al Thakeel', href: '#project-al-thakeel' },
+  { label: 'arcflow', href: '#project-arcflow' },
+  { label: 'Where I’ve worked', href: '#experience' },
   { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-];
-
-export const heroFigures = [
-  { value: '500+', label: 'users on a Gulf marketplace I engineered alone, live in four months' },
-  { value: '200+', label: 'monthly users on arcflow, the platform I founded' },
-  { value: '999', label: 'pages across thirteen handbooks, measured in labs I ran' },
-  { value: '7,000+', label: 'users on a stalled platform I took over and shipped' },
-];
-
-export type Floor = {
-  level: string;
-  name: string;
-  tech: string;
-  detail: string;
-};
-
-// Section A-A: Al Thakeel cut through every layer, top to foundation.
-export const floors: Floor[] = [
-  {
-    level: '05',
-    name: 'Interface',
-    tech: 'Next.js · React · Arabic / English RTL',
-    detail: 'Server-rendered listing pages for search visibility, search and filters, and a multi-step listing editor whose uploads show progress and retry on failure. A full Arabic interface with right-to-left layouts and GCC location, currency and phone rules.',
-  },
-  {
-    level: '04',
-    name: 'API',
-    tech: 'NestJS modular monolith · Clerk',
-    detail: '22 modules and 170 REST endpoints. Authentication through Clerk, access control in the API, and an error contract that the web forms map onto the right fields.',
-  },
-  {
-    level: '03',
-    name: 'Data',
-    tech: 'PostgreSQL · TypeORM',
-    detail: 'The rules that must never break live in the database: a GiST exclusion constraint makes double-booking impossible, and a message commits with its outbox row in one transaction.',
-  },
-  {
-    level: '02',
-    name: 'Delivery',
-    tech: 'Amazon SQS · AppSync Events · S3',
-    detail: 'A relay feeds Amazon SQS, workers publish realtime hints over IAM/SigV4 to per-user AppSync Events channels, and media uploads go straight to S3 through presigned POSTs.',
-  },
-  {
-    level: '01',
-    name: 'Foundation',
-    tech: 'EC2 · Docker · Nginx · GitHub Actions · CloudWatch',
-    detail: 'Exact-commit deploys gated on 365 automated tests, migrations before the API restarts, a running-image identity check and HTTPS health checks, with CloudWatch alarms watching the instance.',
-  },
 ];
 
 export const thakeel = {
@@ -169,78 +120,34 @@ export const arcflow = {
   users: '200+',
 };
 
+// Each hook is the line printed on that handbook's own cover.
 export const handbooks = [
-  { title: 'Answer the Follow-up', slug: 'answer-the-follow-up' },
-  { title: 'From Zero to Backend', slug: 'from-zero-to-backend' },
-  { title: 'Every Hop', slug: 'every-hop' },
-  { title: 'Postgres for Application Developers', slug: 'postgres' },
-  { title: 'Caching, Properly', slug: 'caching' },
-  { title: 'Queues, Streams and Events', slug: 'queues' },
-  { title: 'Docker, Measured', slug: 'docker' },
-  { title: 'Kubernetes, Observed', slug: 'kubernetes' },
-  { title: 'Terraform, Planned', slug: 'terraform' },
-  { title: 'VPC, Drawn', slug: 'vpc' },
-  { title: 'HTTP and TLS, Traced', slug: 'http-tls' },
-  { title: 'Node, Profiled', slug: 'node' },
-  { title: 'System Design Under Pressure', slug: 'system-design' },
+  { title: 'Answer the Follow-up', slug: 'answer-the-follow-up', hook: 'The first answer gets you to the follow-up. The follow-up decides the offer.' },
+  { title: 'From Zero to Backend', slug: 'from-zero-to-backend', hook: 'Build a real API. Deploy it. Explain it like you own it.' },
+  { title: 'Every Hop', slug: 'every-hop', hook: 'Every hop between git push and an HTTPS response.' },
+  { title: 'Postgres for Application Developers', slug: 'postgres', hook: 'A migration that needs milliseconds made every API read wait 3 seconds.' },
+  { title: 'Caching, Properly', slug: 'caching', hook: 'Your cache made it slower. 5,716 requests a second fell to 3,318.' },
+  { title: 'Queues, Streams and Events', slug: 'queues', hook: '3 crashes. 3,889 payments handled twice.' },
+  { title: 'Docker, Measured', slug: 'docker', hook: 'Same one-line change. A 9.9 s rebuild became 0.3 s.' },
+  { title: 'Kubernetes, Observed', slug: 'kubernetes', hook: 'No readiness probe: 161 refused requests. With one: 0.' },
+  { title: 'Terraform, Planned', slug: 'terraform', hook: 'Removed one customer. Deleted a different customer’s database.' },
+  { title: 'VPC, Drawn', slug: 'vpc', hook: 'No timeout set. The connect waited 134 seconds.' },
+  { title: 'HTTP and TLS, Traced', slug: 'http-tls', hook: 'New connection: 135 ms. Reused: 45 ms.' },
+  { title: 'Node, Profiled', slug: 'node', hook: 'One 60 ms call. Everyone else’s p99 went from 21 to 372 ms.' },
+  { title: 'System Design Under Pressure', slug: 'system-design', hook: 'Nine systems on the worst night of their year.' },
 ];
 
-export type Role = {
-  period: string;
-  company: string;
-  companyHref?: string;
-  role: string;
-  place?: string;
-  points: string[];
-  note?: string;
-};
+export type Stop = { place: string; company?: string; href?: string; role: string; period: string; copy: string; note?: string };
 
-export const experience: Role[] = [
-  {
-    period: 'Jun 2026 to now',
-    company: 'Aswad Labs',
-    role: 'Product Engineer',
-    place: 'Remote, Kuwait',
-    points: ['Sole engineer for Al Thakeel, a bilingual heavy-equipment marketplace live at thakeelalarabia.com with 500+ users, built from first commit to production in four months.'],
-  },
-  {
-    period: 'May 2026 to now',
-    company: 'arcflow',
-    companyHref: 'https://arcflow.me',
-    role: 'Founder & Software Engineer',
-    points: ['Founded and built the platform end to end: Next.js, NestJS, PostgreSQL with pgvector and a RAG feature on OpenAI. 200+ monthly users. Wrote and published 13 technical handbooks, 999 pages, with every measurement from labs I ran.'],
-  },
-  {
-    period: 'Feb 2025 to May 2026',
-    company: 'Septem Systems',
-    role: 'Software Engineer',
-    place: 'Lahore, hybrid',
-    points: [
-      'Kean OLT, a learning and testing platform with 7,000+ users. As Project Lead and Architecture Owner I took over a struggling project and brought it to production, owning frontend, backend and the production infrastructure; I set the multi-module NestJS and Next.js architecture and the GitLab CI/CD release pipelines, and coordinated backend, frontend and QA.',
-      'BigScoots, a managed hosting platform. Designed a Cloudflare Workers API gateway for edge routing, caching and shared state, and engineered multi-tenant RBAC with team and collaborator permissions and OAuth 2.0 Authorization Code + PKCE across 5+ microservices.',
-    ],
-    note: 'Rising Star Award, 2025',
-  },
-  {
-    period: 'Mar 2024 to Feb 2025',
-    company: 'Innovent Tech Solutions',
-    role: 'Software Engineer',
-    place: 'Dubai, UAE',
-    points: ['Built Innfini features used across the enterprise client base, including the Ministry of Interior (KSA) and RAK Ceramics: multi-tenant device management for the IoT platform and a dynamic form engine with 13+ configurable input types. Tuned MongoDB indexes and aggregation pipelines over collections holding millions of records.'],
-  },
-  {
-    period: 'Oct 2023 to Mar 2024',
-    company: 'Developers Core',
-    role: 'Software Engineer Intern',
-    place: 'Lahore',
-    points: ['Built and integrated NestJS APIs with a Next.js frontend for Adboost-AI, owning routing, business logic and API design across campaign and analytics features.'],
-  },
-  {
-    period: 'Jul to Sep 2023',
-    company: 'Renesis Tech',
-    role: 'Software Engineering Intern',
-    points: ['Worked across APIs and product interfaces, leading integration work for a full-stack product.'],
-  },
+// The road, newest first. The order matches the places in src/three/scenes/road.ts.
+export const stops: Stop[] = [
+  { place: 'Al Thakeel', company: 'Aswad Labs', role: 'Product Engineer', period: 'Jun 2026 to now, remote for Kuwait', copy: 'The only engineer on the marketplace: its data, its backend, its website and its servers. From the first commit to a live product in four months.' },
+  { place: 'arcflow', href: 'https://www.arcflow.me', role: 'Founder & Software Engineer', period: 'May 2026 to now', copy: 'A learning platform for how software really works, used by 200+ people a month. I built all of it, including an assistant that answers from the course material, and wrote its 13 handbooks.' },
+  { place: 'Kean OLT', company: 'Septem Systems', role: 'Project Lead and Architecture Owner', period: 'Feb 2025 to May 2026, Lahore', copy: 'A learning and testing platform that was struggling. I took it over, set the architecture, coordinated backend, frontend and QA, and brought it to production for 7,000+ users.', note: 'Rising Star Award, 2025' },
+  { place: 'BigScoots', company: 'Septem Systems', role: 'Software Engineer', period: 'Feb 2025 to May 2026, Lahore', copy: 'A managed hosting platform. I designed the gateway its requests pass through, on Cloudflare Workers, and the rules for who gets in: team permissions and secure sign-in across 5+ services.' },
+  { place: 'Innfini', company: 'Innovent Tech Solutions', role: 'Software Engineer', period: 'Mar 2024 to Feb 2025, Dubai', copy: 'Connected devices for enterprise clients, including the Ministry of Interior (KSA) and RAK Ceramics. I built device management for many companies at once, a form builder with 13+ field types, and faster queries over millions of records.' },
+  { place: 'Adboost-AI', company: 'Developers Core', role: 'Software Engineer Intern', period: 'Oct 2023 to Mar 2024, Lahore', copy: 'A tool for ad campaigns. I built the backend, joined it to the interface, and owned the logic behind campaigns and analytics.' },
+  { place: 'Renesis Tech', role: 'Software Engineering Intern', period: 'Jul to Sep 2023', copy: 'Where it started: joining APIs to product screens, and leading the integration work for a full-stack product.' },
 ];
 
 export const materials: [string, string][] = [
@@ -251,10 +158,10 @@ export const materials: [string, string][] = [
   ['Testing', 'Jest, Supertest, Testcontainers'],
 ];
 
-export const principles: [string, string, string][] = [
-  ['01', 'Understand the system', 'The fastest implementation is useless when it solves the wrong boundary. I map the product, the data, the failure modes and the tradeoffs first.'],
-  ['02', 'Use AI as leverage', 'Research, exploration, implementation and testing move faster. Architecture, judgment and accountability stay human.'],
-  ['03', 'Ship the complete loop', 'A feature is not done at the pull request. It has to work for the user, fit the system and survive production.'],
+export const principles: [string, string][] = [
+  ['Understand it first', 'The fastest code is useless when it solves the wrong problem. I map the product, the data and what can fail before I build.'],
+  ['Use AI as leverage', 'Research, exploration, building and testing move faster. Architecture, judgment and accountability stay human.'],
+  ['Finish the whole loop', 'A feature is not done at the pull request. It has to work for the user, fit the system and survive production.'],
 ];
 
 export const education = [

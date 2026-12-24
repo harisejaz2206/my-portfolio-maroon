@@ -17,11 +17,10 @@ export function ArchitectureDiagram() {
   const [open, setOpen] = useState(false);
   return (
     <figure className="arch-figure">
-      <button type="button" className="arch-thumb" onClick={() => setOpen(true)} aria-label="Open the full Al Thakeel architecture drawing">
+      <button type="button" className="arch-thumb" onClick={() => setOpen(true)} tabIndex={-1} aria-hidden="true">
         <img src="/images/al-thakeel-architecture.png" alt="" loading="lazy" decoding="async" width={3200} height={3176} />
-        <span>OPEN THE FULL DRAWING ↗</span>
       </button>
-      <figcaption>The whole message path, drawn: one write, two delivery paths, REST as the source of truth.</figcaption>
+      <figcaption>The real system behind the toy: one write, two delivery paths. <button type="button" onClick={() => setOpen(true)}>Open the full drawing</button></figcaption>
       <ImageDialog open={open} onClose={() => setOpen(false)} src="/images/al-thakeel-architecture.png" alt={diagramAlt} label="Al Thakeel architecture drawing" />
     </figure>
   );
