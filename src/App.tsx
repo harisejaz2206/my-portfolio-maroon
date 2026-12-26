@@ -184,7 +184,7 @@ function Race() {
           {!windy && <button type="button" className="button is-red" onClick={() => stage.current?.act('go')}>Floor it</button>}
           <button type="button" className="button is-line is-light" onClick={() => setOpen(true)}>Read the message</button>
         </div>
-        {!windy && <p className="aside">The car is my own, in my own colours. Drag it to look around.</p>}
+        {!windy && <p className="aside">The car is my own, painted as a nod to Red Bull. Drag it to look around.</p>}
       </div>
       <ImageDialog open={open} onClose={() => setOpen(false)} src="/images/ian-endorsement-dm.png" alt="LinkedIn message from Ian Brunton praising Haris's design concepts and mentioning an open role" label="Ian Brunton's message" />
     </section>
