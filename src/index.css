@@ -164,6 +164,17 @@ details > div { display: grid; gap: 12px; max-width: 44em; padding-bottom: 30px;
 .race-top p { font-size: 1.2rem; }
 .race-stage { height: clamp(300px, 42vw, 680px); }
 .race-stage canvas { cursor: grab; }
+.tunnel-stage { height: clamp(360px, 43vw, 760px); }
+.tunnel-stage canvas { -webkit-mask-image: linear-gradient(#000 80%, #0000 99%); mask-image: linear-gradient(#000 80%, #0000 99%); }
+.tunnel-stage canvas:focus-visible { outline-offset: -8px; border-radius: 24px; }
+.tunnel-desk { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px clamp(32px, 6vw, 96px); align-items: start; margin-top: 8px; }
+.tunnel-words { display: grid; gap: 12px; max-width: 38em; }
+.tunnel-words p:last-child { min-height: 3.1em; }
+.tunnel-keys { display: grid; gap: 16px; justify-items: start; }
+.switch { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: #2a2c37; }
+.switch button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: var(--cream); font-weight: 600; cursor: pointer; }
+.switch button:hover { background: rgb(255 244 220 / .12); }
+.switch button[aria-pressed='true'] { background: var(--butter); color: var(--ink); }
 .race-foot { display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: center; }
 .race-foot blockquote p { font: 400 clamp(1.5rem, 2.8vw, 2.5rem)/1.15 var(--display); }
 .race-foot footer { margin-top: 10px; }
@@ -228,6 +239,10 @@ details > div { display: grid; gap: 12px; max-width: 44em; padding-bottom: 30px;
   .road-track li { align-items: flex-end; padding: 0 16px 22px; min-height: 130svh; }
   .stop { width: 100%; padding: 22px 24px 24px; border-radius: 26px; gap: 10px; }
   .race-stage { height: 66vw; }
+  .tunnel-stage { height: clamp(270px, 74vw, 560px); }
+  .tunnel-desk { grid-template-columns: 1fr; }
+  .tunnel-keys { grid-row: 1; }
+  .switch button { padding: 0 16px; white-space: nowrap; }
   .race-foot { grid-template-columns: 1fr; }
   .now { width: 100%; margin-left: 0; order: -1; margin-top: -40px; }
   .contact .site-stage { height: 78vw; }

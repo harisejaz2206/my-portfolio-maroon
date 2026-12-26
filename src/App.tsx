@@ -7,6 +7,7 @@ import { Courier } from './components/Courier';
 import { ImageDialog } from './components/ImageDialog';
 import { Road } from './components/Road';
 import { Stage, type StageHandle } from './components/Stage';
+import { WindTunnel } from './components/WindTunnel';
 import { arcflow, awards, contact, credential, decisions, education, materials, nav, principles, thakeel } from './content';
 import { track } from './lib/analytics';
 import type { Stage as Runner } from './three/engine';
@@ -166,20 +167,24 @@ function Arcflow() {
 function Race() {
   const stage = useRef<StageHandle>(null);
   const [open, setOpen] = useState(false);
+  // Browsers without WebGPU keep the car on its track.
+  const [windy, setWindy] = useState(() => typeof navigator !== 'undefined' && Boolean(navigator.gpu));
   return (
     <section className="race sheet" aria-labelledby="race-title">
       <div className="race-top wrap">
         <h2 id="race-title">Then Red Bull Racing wrote back.</h2>
         <p>I shared a project online and it reached Ian Brunton, their Head of Software Engineering, who replied with direct feedback and an invitation to talk about an open role in Formula 1.</p>
       </div>
-      <Stage load={loadRace} handle={stage} className="race-stage" poster="/images/scenes/race.webp" label="A blue and red single-seater racing car on a dark track. Drag to turn it." />
+      {windy
+        ? <WindTunnel onFail={() => setWindy(false)} />
+        : <Stage load={loadRace} handle={stage} className="race-stage" poster="/images/scenes/race.webp" label="A blue and red single-seater racing car on a dark track. Drag to turn it." />}
       <div className="race-foot wrap">
         <blockquote><p>“You have some really sleek design concepts.”</p><footer>Ian Brunton, Red Bull Racing</footer></blockquote>
         <div className="pair">
-          <button type="button" className="button is-red" onClick={() => stage.current?.act('go')}>Floor it</button>
+          {!windy && <button type="button" className="button is-red" onClick={() => stage.current?.act('go')}>Floor it</button>}
           <button type="button" className="button is-line is-light" onClick={() => setOpen(true)}>Read the message</button>
         </div>
-        <p className="aside">The car is my own, in my own colours. Drag it to look around.</p>
+        {!windy && <p className="aside">The car is my own, in my own colours. Drag it to look around.</p>}
       </div>
       <ImageDialog open={open} onClose={() => setOpen(false)} src="/images/ian-endorsement-dm.png" alt="LinkedIn message from Ian Brunton praising Haris's design concepts and mentioning an open role" label="Ian Brunton's message" />
     </section>

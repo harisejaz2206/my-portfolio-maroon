@@ -26,7 +26,7 @@ export function seeded(seed: number) {
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
 
-type Finish = 'matte' | 'paint' | 'metal' | 'glass' | 'light' | 'rubber';
+type Finish = 'matte' | 'satin' | 'paint' | 'metal' | 'glass' | 'light' | 'rubber';
 const materials = new Map<string, MeshStandardMaterial>();
 
 export function mat(color: string, finish: Finish = 'matte'): MeshStandardMaterial {
@@ -35,6 +35,7 @@ export function mat(color: string, finish: Finish = 'matte'): MeshStandardMateri
   if (known) return known;
   let made: MeshStandardMaterial;
   if (finish === 'paint') made = new MeshPhysicalMaterial({ color, roughness: 0.42, metalness: 0.02, clearcoat: 0.7, clearcoatRoughness: 0.22 });
+  else if (finish === 'satin') made = new MeshPhysicalMaterial({ color, roughness: 0.5, metalness: 0.02, clearcoat: 0.35, clearcoatRoughness: 0.4 });
   else if (finish === 'metal') made = new MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.85 });
   else if (finish === 'glass') made = new MeshPhysicalMaterial({ color, roughness: 0.08, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 });
   else if (finish === 'light') made = new MeshStandardMaterial({ color, emissive: new Color(color), emissiveIntensity: 1.5, roughness: 0.6 });
